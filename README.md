@@ -51,7 +51,6 @@ Here is minimal aptabase-cpp example, required to submit your first event to ana
 
 ```c++
 #include <aptabase/analytics.hpp>
-#include <aptabase/provider/worker_provider.hpp>
 #include <aptabase/net/httplib.hpp>
 
 int main(){
@@ -62,7 +61,7 @@ int main(){
     Aptabase::Analytics aptabase(
 		std::make_unique<Aptabase::HttplibHttpClient>(),
 		aptabase_app_key,
-		aptabase_app_url
+		aptabase_app_url,
 		aptabase_is_debug
     );
 
@@ -106,3 +105,32 @@ aptabase.RecordEvent("TestEvent1");
 aptabase.SetDebug(false);
 aptabase.RecordEvent("TestEvent1");
 ```
+
+## Advanced
+
+By default sdk submits events to backend each time event is emitted. This is fine for simple projects, but may not be optimal for massive analytics solutions.
+Events submission behaviour is controled via _Provider_ concept. Provider encapsulates events submission strategy. Default provider is AutoProvider, which as said before, submits events immediately after RecordEvent method is called, no batching or caching involved. 
+
+Here is example of explicit provider creation.
+
+```c++
+#include <aptabase/analytics.hpp>
+#include <aptabase/net/httplib.hpp>
+#include <aptabase/provider/auto_provider.hpp>
+
+...
+
+Aptabase::Analytics aptabase(
+    std::make_unique<Aptabase::AutoProvider>(
+        std::make_unique<Aptabase::HttplibHttpClient>(),
+        aptabase_app_key,
+        aptabase_app_url
+    ),
+    aptabase_is_debug
+);
+
+```
+
+In order to control behaviour explicitly, ManualProvider can be used, it sends events only in Aptabase::Analytics::Flush.
+
+Note that aptabase supports only 25 events at a time, so now it's your responsibility to call Flush without exceeding that number.
