@@ -3,6 +3,7 @@
 #include <random>
 #include <chrono>
 #include <sstream>
+#include <iomanip>
 
 Aptabase::Analytics::Analytics(std::unique_ptr<Provider> &&provider, bool is_debug):
 	m_Provider(std::move(provider)),

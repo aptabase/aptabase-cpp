@@ -4,6 +4,7 @@
 #include <string>
 #include <map>
 #include <memory>
+#include <cstdint>
 #include "aptabase/model.hpp"
 
 namespace Aptabase{
