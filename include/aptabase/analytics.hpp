@@ -48,11 +48,11 @@ namespace Aptabase{
 
 		void SetLog(Provider::LogFunctionType &&log);
 
-	private:
 		std::string GetCurrentTimestamp() const;
 
 		std::string GenerateSessionId() const;
 
+	private:
 		void Log(Verbosity verbosity, const std::string &message);
 	};
 
