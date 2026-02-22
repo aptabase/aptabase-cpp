@@ -134,3 +134,5 @@ Aptabase::Analytics aptabase(
 In order to control behaviour explicitly, ManualProvider can be used, it sends events only in Aptabase::Analytics::Flush.
 
 Note that aptabase supports only 25 events at a time, so now it's your responsibility to call Flush without exceeding that number.
+
+For AI/LLM integration instructions, see [llms.txt](./llms.txt)
